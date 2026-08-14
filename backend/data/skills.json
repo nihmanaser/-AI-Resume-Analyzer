@@ -1,0 +1,81 @@
+{
+    "programming": [
+        "python",
+        "java",
+        "c",
+        "c++",
+        "c#",
+        "javascript",
+        "typescript"
+    ],
+
+    "data_science": [
+        "pandas",
+        "numpy",
+        "matplotlib",
+        "seaborn",
+        "scikit-learn",
+        "statistics",
+        "data analysis",
+        "data visualization"
+    ],
+
+    "machine_learning": [
+        "machine learning",
+        "deep learning",
+        "tensorflow",
+        "keras",
+        "pytorch",
+        "scikit-learn",
+        "computer vision",
+        "natural language processing",
+        "nlp",
+        "transformers",
+        "bert",
+        "sbert",
+        "neural networks"
+    ],
+
+    "databases": [
+        "sql",
+        "mysql",
+        "postgresql",
+        "mongodb",
+        "redis",
+        "database",
+        "database management"
+    ],
+
+    "web_development": [
+        "html",
+        "css",
+        "react",
+        "react.js",
+        "node.js",
+        "express",
+        "graphql",
+        "rest api",
+        "tailwind"
+    ],
+
+    "cloud_devops": [
+        "docker",
+        "kubernetes",
+        "aws",
+        "azure",
+        "google cloud",
+        "gcp",
+        "git",
+        "github",
+        "linux"
+    ],
+
+    "frameworks_tools": [
+        "fastapi",
+        "flask",
+        "django",
+        "vite",
+        "jupyter",
+        "visual studio code"
+    ]
+}
