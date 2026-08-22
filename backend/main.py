@@ -7,8 +7,11 @@ from analyzer import (
     calculate_ats_score
 )
 
+from llm_recommender import generate_recommendations
+
 
 app = FastAPI()
+
 
 app.add_middleware(
     CORSMiddleware,
@@ -50,6 +53,7 @@ async def analyze_resume(
 
     pdf_bytes = await resume.read()
 
+
     # ----------------------------------------------
     # Open PDF
     # ----------------------------------------------
@@ -58,6 +62,7 @@ async def analyze_resume(
         stream=pdf_bytes,
         filetype="pdf"
     )
+
 
     # ----------------------------------------------
     # Extract resume text
@@ -94,6 +99,21 @@ async def analyze_resume(
 
 
     # ----------------------------------------------
+    # Generate AI recommendations
+    # ----------------------------------------------
+
+    recommendations = generate_recommendations(
+     resume_text=resume_text,
+     job_description=job_description,
+     matched_skills=analysis["matched_skills"],
+     missing_skills=analysis["missing_skills"],
+     ats_score=ats_score,
+     resume_skills=analysis["resume_skills"],
+     job_skills=analysis["job_skills"]
+)
+
+
+    # ----------------------------------------------
     # Return results
     # ----------------------------------------------
 
@@ -111,6 +131,8 @@ async def analyze_resume(
 
         "resume_skills": analysis["resume_skills"],
 
-        "job_skills": analysis["job_skills"]
+        "job_skills": analysis["job_skills"],
+
+        "ai_recommendations": recommendations
 
     }
