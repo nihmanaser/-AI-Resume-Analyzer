@@ -1,14 +1,13 @@
 from fastapi import FastAPI, UploadFile, File, Form
 import fitz
 from fastapi.middleware.cors import CORSMiddleware
-
 from analyzer import (
     compare_skills,
     calculate_ats_score
 )
 
 from llm_recommender import generate_recommendations
-
+from semantic_analyzer import calculate_semantic_similarity
 
 app = FastAPI()
 
@@ -91,11 +90,18 @@ async def analyze_resume(
     # Calculate ATS score
     # ----------------------------------------------
 
-    ats_score = calculate_ats_score(
-        resume_text,
-        job_description,
-        analysis["skill_match"]
-    )
+    ats_score = float(calculate_ats_score(
+    resume_text,
+    job_description,
+    analysis["skill_match"]
+    ))
+
+    semantic_score = float(calculate_semantic_similarity(
+    resume_text,
+    job_description
+    ))
+
+    skill_match = float(analysis["skill_match"])
 
 
     # ----------------------------------------------
@@ -109,8 +115,9 @@ async def analyze_resume(
      missing_skills=analysis["missing_skills"],
      ats_score=ats_score,
      resume_skills=analysis["resume_skills"],
-     job_skills=analysis["job_skills"]
-)
+     job_skills=analysis["job_skills"],
+     semantic_score=semantic_score
+     )
 
 
     # ----------------------------------------------
@@ -119,20 +126,21 @@ async def analyze_resume(
 
     return {
 
-        "filename": resume.filename,
+    "filename": resume.filename,
 
-        "ats_score": ats_score,
+    "ats_score": ats_score,
 
-        "skill_match": analysis["skill_match"],
+    "skill_match": skill_match,
 
-        "matched_skills": analysis["matched_skills"],
+    "semantic_similarity": semantic_score,
 
-        "missing_skills": analysis["missing_skills"],
+    "matched_skills": analysis["matched_skills"],
 
-        "resume_skills": analysis["resume_skills"],
+    "missing_skills": analysis["missing_skills"],
 
-        "job_skills": analysis["job_skills"],
+    "resume_skills": analysis["resume_skills"],
 
-        "ai_recommendations": recommendations
+    "job_skills": analysis["job_skills"],
 
-    }
+    "ai_recommendations": recommendations
+}
